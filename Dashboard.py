@@ -102,8 +102,9 @@ SCRIPT_FILE = BASE_DIR / "refresh_reviews.py"
     
 def show_loading_screen():
 
-    image_path = r"C:\Users\sameer.buhari\Desktop\Currently working\PRIME_UAE_Doctor_Directory\prime_logo.jpeg"
-
+    BASE_DIR = Path(__file__).resolve().parent
+    image_path = BASE_DIR / "prime_logo.jpeg"
+    
     with open(image_path, "rb") as image_file:
         logo = base64.b64encode(image_file.read()).decode("utf-8")
 
