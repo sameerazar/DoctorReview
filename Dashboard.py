@@ -388,25 +388,20 @@ with st.container(border=True):
         """)
 
     # REFRESH
+    # REFRESH BUTTON
     with refresh_col:
-        if st.button("🔄 Refresh Data", use_container_width=True):
+    
+        if st.button(
+            "⟳ Refresh Data",
+            key="refresh_data",
+            use_container_width=True
+        ):
+    
+            st.info(
+                "Please extract the latest Doctify data "
+                "on your Windows computer and upload the updated CSV files to GitHub."
+            )
 
-            with st.spinner("Extracting Doctify data..."):
-
-                result = subprocess.run(
-                    [sys.executable, str(SCRIPT_FILE)],
-                    capture_output=True,
-                    text=True,
-                    cwd=str(BASE_DIR)
-                )
-
-                if result.returncode == 0:
-                    st.cache_data.clear()
-                    st.success("Data refreshed!")
-                    st.rerun()
-                else:
-                    st.error("Extraction failed")
-                    st.code(result.stderr)
 # -------------------------------
 # 4. SIDEBAR FILTERS
 # -------------------------------
