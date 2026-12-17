@@ -223,6 +223,8 @@ def show_loading_screen():
     with open(image_path, "rb") as image_file:
         image_data = image_file.read()
 
+    logo = base64.b64encode(image_data).decode("utf-8")
+
     loading_html = f"""
     <div style="
         position:fixed;
